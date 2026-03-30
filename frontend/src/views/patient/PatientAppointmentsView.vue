@@ -1,0 +1,4 @@
+<template>
+  <div class="card"> 
+    <h2>My appointments</h2> 
+    <table class="table"> <thead><tr><th>Appointment</th><th>Status</th><th>Visit type</th><th>Actions</th></tr></thead> <tbody> <tr v-for="item in items" :key="item.appointment_id"> <td>{{ item.appointment_id }} / {{ item.appointment_code || 'PENDING_CODE' }}</td> <td>{{ item.status }}</td> <td>{{ item.visit_type }}</td> <td><button class="secondary" @click="cancel(item.appointment_id)">Cancel</button></td> </tr> </tbody> </table> </div> </template> <script setup> import { onMounted, ref } from 'vue'; import http from '../../api/http'; const items = ref([]); async function load() { const { data } = await http.get('/appointments'); items.value = data.data; } async function cancel(id) { await http.post(`/appointments/${id}/cancel`); await load(); } onMounted(load); </script>

@@ -1,0 +1,30 @@
+export const ROLES = {
+  PATIENT: 'patient',
+  DOCTOR: 'doctor',
+  ADMIN: 'admin'
+};
+
+export const SLOT_STATUS = {
+  AVAILABLE: 'AVAILABLE',
+  LOCKED: 'LOCKED',
+  BOOKED: 'BOOKED'
+};
+
+export const APPOINTMENT_STATUS = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+};
+
+export const PAYMENT_METHOD = {
+  ONLINE: 'ONLINE',
+  PAY_AT_CLINIC: 'PAY_AT_CLINIC'
+};
+
+export const PAYMENT_STATUS = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED'
+};
